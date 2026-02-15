@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>응 CAFE 키오스크</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="kiosk-container">
+        <header>
+            <h1>☕ 응 CAFE</h1>
+        </header>
+
+        <main class="main-content">
+            <section class="menu-section">
+                <h2>메뉴 선택</h2>
+                <div id="menu-grid" class="menu-grid"></div>
+            </section>
+
+            <aside class="cart-section">
+                <h2>장바구니</h2>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-msg">메뉴를 선택해주세요.</p>
+                </div>
+                <div class="cart-summary">
+                    <div class="total">
+                        <span>총 합계:</span>
+                        <span id="total-price">0원</span>
+                    </div>
+                    <button id="checkout-btn" class="checkout-btn">주문 완료하기</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <dialog id="option-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="option-menu-name">메뉴 이름</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #666;">온도를 선택해 주세요.</p>
+            <div class="option-buttons">
+                <button id="btn-hot" class="hot-btn">HOT</button>
+                <button id="btn-ice" class="ice-btn">ICE</button>
+            </div>
+            <button id="close-option-btn" class="close-btn mt-10">취소</button>
+        </div>
+    </dialog>
+
+    <dialog id="receipt-modal" class="modal">
+        <div class="modal-content">
+            <h2>🧾 영수증</h2>
+            <p style="text-align: center; font-weight: bold; margin-bottom: 10px;">[ 응 CAFE ]</p>
+            <hr>
+            <ul id="receipt-list"></ul>
+            <hr>
+            <p class="receipt-total"><strong>총 합계:</strong> <span id="receipt-total-price"></span></p>
+            <button id="close-modal-btn" class="close-btn">닫기</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
